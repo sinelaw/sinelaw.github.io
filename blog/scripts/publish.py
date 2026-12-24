@@ -349,6 +349,8 @@ def main() -> None:
     # Read and parse markdown
     md_text = args.markdown.read_text()
     metadata, md_content = strip_front_matter(md_text)
+    if metadata.get("draft", "").lower() in ("true", "yes"):
+        raise SystemExit(f"{args.markdown} is marked as a draft; remove 'draft: true' to publish it.")
 
     # Determine title
     title = args.title or metadata.get("title") or extract_title_from_markdown(md_content)
