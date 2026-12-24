@@ -1,0 +1,17 @@
+# Cloudflare Pages response headers. build.py copies this file to dist/_headers.
+# audit.py checks that every third-party host used by the pages is allowed here.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src https://cdn.tailwindcss.com https://utteranc.es; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.wordpress.com https://latex.codecogs.com; frame-src https://utteranc.es; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# Keep pages.dev copies (production alias and previews) out of search engines.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
